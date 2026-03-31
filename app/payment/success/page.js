@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { CheckCircle2, Loader2, XCircle, Heart } from 'lucide-react'
 
-export default function PaymentSuccessPage() {
+function PaymentSuccessContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [status, setStatus] = useState('loading')
@@ -67,7 +67,7 @@ export default function PaymentSuccessPage() {
             <p className="text-gray-600 mb-8">
               Your premium subscription is now active. You can now enjoy all premium features!
             </p>
-            
+
             <div className="space-y-3">
               <Link href="/dashboard">
                 <Button className="w-full bg-emerald-600 hover:bg-emerald-700">
@@ -99,7 +99,7 @@ export default function PaymentSuccessPage() {
               ? 'Your payment session has expired. Please try again.'
               : 'There was an error processing your payment. Please try again.'}
           </p>
-          
+
           <div className="space-y-3">
             <Link href="/pricing">
               <Button className="w-full bg-emerald-600 hover:bg-emerald-700">
@@ -115,5 +115,13 @@ export default function PaymentSuccessPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function PaymentSuccessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <PaymentSuccessContent />
+    </Suspense>
   )
 }

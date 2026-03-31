@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Heart, MapPin, Briefcase, GraduationCap, Loader2, Search as SearchIcon } from 'lucide-react'
 import { COUNTRIES, PAKISTAN_CITIES, MARITAL_STATUS, EDUCATION_LEVELS, PROFESSIONS } from '@/lib/countries'
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams()
   const [loading, setLoading] = useState(false)
   const [profiles, setProfiles] = useState([])
@@ -73,7 +73,7 @@ export default function SearchPage() {
               NikahLand
             </span>
           </Link>
-          
+
           <nav className="flex items-center space-x-4">
             <Link href="/dashboard">
               <Button variant="outline">Dashboard</Button>
@@ -87,7 +87,7 @@ export default function SearchPage() {
         <Card className="mb-8 shadow-lg">
           <CardContent className="p-6">
             <h2 className="text-2xl font-bold mb-6">Find Your Perfect Match</h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
               <Select value={filters.gender} onValueChange={(value) => setFilters({ ...filters, gender: value })}>
                 <SelectTrigger>
@@ -207,10 +207,10 @@ export default function SearchPage() {
                         </div>
                       )}
                     </div>
-                    
+
                     <div className="p-4">
                       <h3 className="text-xl font-semibold mb-2">{profile.name}</h3>
-                      
+
                       <div className="space-y-2 text-sm text-gray-600">
                         <div className="flex items-center">
                           <MapPin className="h-4 w-4 mr-2 text-emerald-600" />
@@ -268,5 +268,13 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <SearchContent />
+    </Suspense>
   )
 }
